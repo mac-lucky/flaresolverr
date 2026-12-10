@@ -1,0 +1,28 @@
+name: Docker Image for FlareSolverr
+
+on:
+  push:
+    branches: [ "master" ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+  security-events: write
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    uses: mac-lucky/actions-shared-workflows/.github/workflows/docker-cicd-reusable.yml@master
+    with:
+      app_name: "flaresolverr"
+      ghcr_image: "ghcr.io/mac-lucky/flaresolverr"
+      enable_security_scan: true
+      smoke_test_script: ./scripts/smoke-test.sh
