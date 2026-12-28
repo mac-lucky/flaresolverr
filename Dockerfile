@@ -9,7 +9,7 @@ ARG FLARESOLVERR_DIGEST=sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d3
 # The interpreter in the upstream image is the same docker.io/python build,
 # frozen at the patch release of the day. Only the interpreter and the standard
 # library are taken from here; site-packages stays upstream's.
-FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 AS python
+FROM python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254 AS python
 RUN rm -rf /usr/local/lib/python3.11/site-packages
 
 FROM flaresolverr/flaresolverr:${FLARESOLVERR_VERSION}@${FLARESOLVERR_DIGEST}
@@ -26,7 +26,7 @@ COPY --from=python /usr/local/lib/python3.11 /usr/local/lib/python3.11
 # renovate: datasource=pypi depName=certifi
 ARG CERTIFI_VERSION=2026.11.20
 # renovate: datasource=pypi depName=urllib3
-ARG URLLIB3_VERSION=2.8.0
+ARG URLLIB3_VERSION=2.8.1
 # setuptools and wheel are build tools that carry vendored copies of old
 # packages, and nothing imports them at run time.
 RUN pip install --no-cache-dir --no-deps \
